@@ -79,10 +79,9 @@ Metric definitions: Sens = F1(real context) − F1(shuffled context), CB_test = 
 ├── requirements.txt                  
 ├── LICENSE
 ├── notebooks/
-│   └── final_CAPSTONE_v3_REDUCED_COLAB.ipynb
-│                                      
+│   └── Sarcasm_Context_Compression.ipynb                                       
 ├── src/
-│   └── sarcasm_context_compression.py 
+│   └── Sarcasm_Context_Compression.py 
 ├── results/
 │   ├── results_report.md              
 │   ├── tables/                        
@@ -91,7 +90,7 @@ Metric definitions: Sens = F1(real context) − F1(shuffled context), CB_test = 
 ```
 ### 5. Reproducing the experiments
 
-The experiments were run on Google Colab with Google Drive. The notebook mounts Drive, so it is not a standalone script. src/sarcasm_context_compression.py is a plain-text export for reading and code review.
+The experiments were run on Google Colab with Google Drive. The notebook mounts Drive, so it is not a standalone script. src/Sarcasm_Context_Compression.py is a plain-text export for reading and code review.
 
 1. Prepare the three unified dataset files by following DATA.md, and place masac_*.pkl, mustard_*.pkl and sarc_*.pkl in MyDrive/unified/ (or MyDrive/data/unified/).
    
