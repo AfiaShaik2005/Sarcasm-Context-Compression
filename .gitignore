@@ -3,7 +3,7 @@ __pycache__/
 *.py[cod]
 *.pyo
 
-# Jupyter
+# Jupyter / Colab
 .ipynb_checkpoints/
 
 # Virtual environments
@@ -15,15 +15,29 @@ env/
 *.pt
 *.pth
 *.bin
+*.ckpt
 *.safetensors
+checkpoints/
+checkpoints_v3*/
 
-# Dataset files
+# Datasets and caches (never upload; the datasets have their own licenses)
 data/
 datasets/
+unified/
+*.pkl
+*.npy
+*.npz
+cache/
 
-# Temporary files
+# Raw experiment output from Drive (curated copies go in results/)
+results_v3/
+preds/
+
+# Temporary and editor files
 *.log
 .DS_Store
+.vscode/
+.idea/
 
-# Environment variables
+# Environment variables and secrets
 .env
