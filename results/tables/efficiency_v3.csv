@@ -1,0 +1,31 @@
+model,family,layers,params_m,embedding_params_m,mean_tokens,gmacs_per_sample,extra_gmacs_second_pass,precision,implementation,storage_mb,gpu_b16_ms,gpu_b1_ms,cpu_b1_ms_1thread,cpu_b1_ms_2threads,arith_energy_mJ_per_sample,dram_weight_energy_mJ_b1,compression_vs_teacher_fp32
+teacher,plain,12,278.05,192.4,119.8,10.537,0.0,FP32,measured,1060.7,80.65804350098915,8.783101499830082,254.48054550088273,142.76402250015963,48.47,54.796,1.0
+teacher,plain,12,278.05,192.4,119.8,10.537,0.0,FP16 (GPU autocast),computed,530.3,20.290533499974117,12.836253000386932,,,15.805,27.398,2.0
+teacher,plain,12,278.05,192.4,119.8,10.537,0.0,"Dynamic INT8 (CPU, real)",measured,816.1,,,100.20094350056752,64.70667899975524,3.161,13.743,1.3
+teacher,plain,12,278.05,192.4,119.8,10.537,0.0,W4 (simulated),theoretical packed size,225.4,,,,,,6.857,4.71
+teacher,plain,12,278.05,192.4,119.8,10.537,0.0,W4g128 (simulated),theoretical packed size,226.5,,,,,,6.857,4.68
+teacher,plain,12,278.05,192.4,119.8,10.537,0.0,W4naive (simulated),theoretical packed size,133.0,,,,,,6.849,7.98
+teacher,plain,12,278.05,192.4,119.8,10.537,0.0,W8+A8 (simulated),theoretical; energy assumes INT8 MACs,266.2,,,,,3.161,13.699,3.98
+teacher,plain,12,278.05,192.4,119.8,10.537,0.0,W4g128+A8 (simulated),theoretical; no INT4xINT8 MAC figure in Horowitz,226.5,,,,,,6.857,4.68
+student_distilled,plain,6,235.52,192.4,119.8,5.268,0.0,FP32,measured,898.5,39.78854750039318,4.769267499796115,132.4202924997735,72.88657999924908,24.235,27.616,1.18
+student_distilled,plain,6,235.52,192.4,119.8,5.268,0.0,FP16 (GPU autocast),computed,449.2,10.528119999435148,6.93189049979992,,,7.903,13.808,2.36
+student_distilled,plain,6,235.52,192.4,119.8,5.268,0.0,"Dynamic INT8 (CPU, real)",measured,775.3,,,49.94209599954047,33.02663449994725,1.581,6.948,1.37
+student_distilled,plain,6,235.52,192.4,119.8,5.268,0.0,W4 (simulated),theoretical packed size,204.8,,,,,,3.459,5.18
+student_distilled,plain,6,235.52,192.4,119.8,5.268,0.0,W4g128 (simulated),theoretical packed size,205.4,,,,,,3.459,5.16
+student_distilled,plain,6,235.52,192.4,119.8,5.268,0.0,W4naive (simulated),theoretical packed size,112.5,,,,,,3.452,9.43
+student_distilled,plain,6,235.52,192.4,119.8,5.268,0.0,W8+A8 (simulated),theoretical; energy assumes INT8 MACs,225.3,,,,,1.581,6.904,4.71
+student_distilled,plain,6,235.52,192.4,119.8,5.268,0.0,W4g128+A8 (simulated),theoretical; no INT4xINT8 MAC figure in Horowitz,205.4,,,,,,3.459,5.16
+ccg_full,ccg,12,279.23,192.4,119.8,13.246,2.709,FP32,measured,1065.2,99.06388800027344,19.078864000221074,386.190973000339,213.24102700054937,60.93,55.552,1.0
+ccg_full,ccg,12,279.23,192.4,119.8,13.246,2.709,FP16 (GPU autocast),computed,532.6,31.326200999501452,24.34948949940008,,,19.868,27.776,1.99
+ccg_full,ccg,12,279.23,192.4,119.8,13.246,2.709,"Dynamic INT8 (CPU, real)",measured,817.2,,,136.683167499541,91.87796699916362,3.974,13.932,1.3
+ccg_full,ccg,12,279.23,192.4,119.8,13.246,2.709,W4 (simulated),theoretical packed size,225.9,,,,,,6.951,4.7
+ccg_full,ccg,12,279.23,192.4,119.8,13.246,2.709,W4g128 (simulated),theoretical packed size,227.1,,,,,,6.951,4.67
+ccg_full,ccg,12,279.23,192.4,119.8,13.246,2.709,W8+A8 (simulated),theoretical; energy assumes INT8 MACs,267.3,,,,,3.974,13.888,3.97
+ccg_full,ccg,12,279.23,192.4,119.8,13.246,2.709,W4g128+A8 (simulated),theoretical; no INT4xINT8 MAC figure in Horowitz,227.1,,,,,,6.951,4.67
+ccg_student_cfd,ccg,6,236.7,192.4,119.8,6.623,1.354,FP32,measured,903.0,51.59641849968466,11.164192501382786,195.72233849976328,108.31673400025466,30.465,28.372,1.17
+ccg_student_cfd,ccg,6,236.7,192.4,119.8,6.623,1.354,FP16 (GPU autocast),computed,451.5,17.222462000063388,13.773996499367058,,,9.934,14.186,2.35
+ccg_student_cfd,ccg,6,236.7,192.4,119.8,6.623,1.354,"Dynamic INT8 (CPU, real)",measured,776.4,,,71.99067650071811,48.99323899917363,1.987,7.137,1.37
+ccg_student_cfd,ccg,6,236.7,192.4,119.8,6.623,1.354,W4 (simulated),theoretical packed size,205.4,,,,,,3.554,5.16
+ccg_student_cfd,ccg,6,236.7,192.4,119.8,6.623,1.354,W4g128 (simulated),theoretical packed size,206.0,,,,,,3.554,5.15
+ccg_student_cfd,ccg,6,236.7,192.4,119.8,6.623,1.354,W8+A8 (simulated),theoretical; energy assumes INT8 MACs,226.5,,,,,1.987,7.093,4.68
+ccg_student_cfd,ccg,6,236.7,192.4,119.8,6.623,1.354,W4g128+A8 (simulated),theoretical; no INT4xINT8 MAC figure in Horowitz,206.0,,,,,,3.554,5.15
