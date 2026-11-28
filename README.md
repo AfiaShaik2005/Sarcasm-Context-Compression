@@ -1,5 +1,6 @@
 # Does Compression Make Sarcasm Detectors Forget Conversational Context?
 
+Capstone project, VIT-AP University. Authors: Shaik Afia, Yalla Reshmi, Shubham Kumar Singh, Challa Venkata Jyoshna.
 
 Sarcasm is hard to spot from a single sentence. The surrounding conversation often decides whether a remark is sincere or sarcastic. This project asks a practical question: when a context-aware sarcasm detector is compressed (distilled to a smaller model and quantized to low precision), does it still use the conversation, or does it quietly fall back to reading the last utterance only?
 
