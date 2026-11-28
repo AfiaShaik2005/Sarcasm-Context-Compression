@@ -58,7 +58,7 @@ flowchart TD
 - **Gate:** `g = sigmoid(Linear([h_pair ; h_tgt]))`, one value per hidden dimension. The fused vector is `z = h_tgt + g * (h_pair - h_tgt)`, so when there is no context it reduces exactly to the utterance-only reading.
 - **Sarcasm head:** Linear, tanh, linear, with dropout, applied to `z`. The same head is also applied to `h_tgt` alone.
 - **Coherence head:** A linear layer on `h_pair` that predicts whether the context truly belongs to the target (1) or was swapped in from another dialogue (0).
-- **Cost:** With context present, inference runs the encoder twice, so CCG's encoder cost is roughly double that of a plain model.
+- **Cost:** With context present, inference requires two encoder passes: one for the context-target pair and another for the target-only representation. This introduces additional computational overhead compared with a plain model. The actual overhead depends on sequence lengths and should be measured through the efficiency benchmark.
 
 ### 3.1 CCG Training Loss
 
@@ -104,10 +104,11 @@ Ablations run on MaSaC only, in FP32, with seeds 42, 13, and 2024.
 | Student | Loss |
 |:---|:---|
 | `student_distilled` | `0.5 * KD + 0.5 * CE` (temperature T = 2) |
-| `ccg_student_kd` | Same KD + CE, plus the CCG lambda1 and lambda2 terms |
+| `ccg_student_kd` | Same KD + CE, plus the CCG lambda1, lambda2 and lambda3 terms |
 | `ccg_student_cfd` | Same as `ccg_student_kd`, plus `mu * contrast-matching` term |
 
-`ccg_student_kd` keeps the lambda1/lambda2 terms on purpose, so `ccg_student_kd` versus `ccg_student_cfd` differs **only** by the mu term.
+`ccg_student_kd` retains the lambda1, lambda2 and lambda3 terms. Therefore, `ccg_student_kd` versus `ccg_student_cfd` differs **only** by the additional mu contrast-matching term.
+
 
 ## 5. Quantization
 
