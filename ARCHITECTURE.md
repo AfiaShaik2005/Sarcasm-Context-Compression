@@ -176,4 +176,4 @@ P3 is evaluated for `ccg_full` versus `teacher` and `ccg_student_cfd` versus `st
 | Warm-up ratio | 0.1 |
 | Maximum sequence length | 256 |
 | MaSaC and MUStARD seeds | 42, 13, 2024, 7, 99 |
-| SARC seeds | 42, 13, 2024 (only 42 completed) |
+| SARC seeds | 42|
