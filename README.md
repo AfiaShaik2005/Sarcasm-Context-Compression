@@ -31,7 +31,7 @@ Secondary questions cover distillation (RQ2), quantization (RQ3), CCG ablations 
 
 ### 3. Key results
 
-Full numbers are in results/results_report.md. Macro-F1 is the mean over 5 seeds on the test split.
+Full numbers are in results/results_report.md and plots are in results/figures/. Macro-F1 is the mean over 5 seeds on the test split.
 
 **With-context macro-F1, FP32**
 
@@ -82,11 +82,10 @@ Metric definitions: Sens = F1(real context) − F1(shuffled context), CB_test = 
 │   └── Sarcasm_Context_Compression.ipynb                                       
 ├── src/
 │   └── Sarcasm_Context_Compression.py 
-├── results/
-│   ├── results_report.md              
-│   ├── tables/                        
-│   └── figures/                       
-└── docs/                              
+└── results/
+    ├── results_report.md              
+    ├── tables/                        
+    └── figures/                       
 ```
 ### 5. Reproducing the experiments
 
@@ -106,18 +105,9 @@ Dataset files and model checkpoints are not distributed with this repository.
 
 ### 6. Limitations
 
-- Quantization variants other than DYN8CPU are simulated (fake quantization). They measure accuracy effects only, not real low-bit speed or memory gains.
-
-- The final run used a reduced design to fit compute limits (for example fewer quantization variants for some models, ablations on MaSaC only, SARC with two model types). The deviations are listed at the top of results/results_report.md.
-
-- SARC has a single completed seed (42), so its results are descriptive only.
-
-- Some runs diverged during training and were restarted under a fixed rule (collapse threshold on validation AUC). The counts are in the results report.
-
-- MUStARD is small, so its confidence intervals are wide. This is a main reason its endpoints are inconclusive.
-
-- Results come from one codebase and one set of seeds, no external replication has been done.
-
+- Most quantization variants are simulated (fake quantization), so they show accuracy effects only, not real speed or memory gains.
+- The final run used a reduced design to fit compute limits, and SARC completed one seed only. Full details are in results/results_report.md.
+- MUStARD is small, so its confidence intervals are wide, which is a main reason its endpoints are inconclusive.
 ### 7. Acknowledgements and license
 
 Code is released under the MIT License (see LICENSE). The datasets are not included and remain under their original licenses.
