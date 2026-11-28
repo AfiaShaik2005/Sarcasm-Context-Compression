@@ -1,30 +1,81 @@
-Dataset Information
 
-1. Datasets
-   
-This project uses the following datasets for conversational sarcasm detection:
+# Data
 
-i. MaSaC: Multimodal Sarcasm Detection Dataset.
+This project uses three public sarcasm datasets. **None of the original data is included in this repository.** Each dataset has its own license and access terms, so download it from its official source and prepare it as described below.
 
-ii. MUStARD: Multimodal Sarcasm Detection Dataset.
+## 1. Datasets
 
-iii. SARC 2.0: Self-Annotated Reddit Corpus.
+| Dataset | Language | Type | Role in this project |
+|:---|:---|:---|:---|
+| **MaSaC** | Hindi-English (code-mixed) | Dialogues from a TV series, with speaker turns | Primary dataset |
+| **MUStARD** | English | Dialogues from TV shows, with the preceding utterances as context | Primary dataset |
+| **SARC 2.0** | English | Reddit comments with parent comments, self-annotated by authors | Negative control (baselines only) |
 
-2. Dataset Access
-   
-The original dataset files are not included in this repository.
-Users should obtain the datasets from their respective official sources and follow the licensing and usage conditions specified by the dataset providers.
+### Sources
 
-3. Preprocessing
+- **MaSaC:** Bedi et al., *Multi-modal sarcasm detection and humor classification in code-mixed conversations* (IEEE Transactions on Affective Computing). Check the authors' repository for access terms.
+- **MUStARD:** Castro et al., *Towards multimodal sarcasm detection (an Obviously perfect paper)*, ACL 2019. Official page: [MUStARD GitHub Repository](https://github.com/soujanyaporia/MUStARD).
+- **SARC 2.0:** Khodak et al., *A large self-annotated corpus for sarcasm*, LREC 2018. Official page: [SARC 2.0](https://nlp.cs.princeton.edu/SARC/2.0/).
 
-The datasets are processed into a unified format suitable for the experiments.
-The preprocessing pipeline handles:
-- Text extraction and normalization.
-- Conversational context and target utterance preparation.
-- Label mapping.
-- Dataset formatting for model input.
+SARC is used as a negative control: only the plain teacher and distilled student are run on it, to check that the conclusions are not an artefact of the pipeline.
 
-4. Data Availability
-   
-Due to dataset licensing and distribution restrictions, users must download the original datasets independently.
-Processed data files are not distributed with this repository.
+## 2. Unified Format
+
+Each dataset is converted into one pandas DataFrame and saved as a pickle file named `<dataset>_*.pkl` (`masac_*.pkl`, `mustard_*.pkl`, `sarc_*.pkl`). Every file has exactly these columns:
+
+| Column | Type | Meaning |
+|:---|:---|:---|
+| `id` | str / int | Unique id of the example (no duplicates allowed) |
+| `utterance` | str | The target utterance to classify |
+| `speaker` | str | Speaker of the target utterance |
+| `context` | list of str | Preceding turns, oldest first (can be empty) |
+| `context_speakers` | list of str | Speaker of each context turn |
+| `label` | int | 1 = sarcastic, 0 = not sarcastic |
+| `split` | str | `train`, `val` or `test` |
+| `group_id` | str / int | Examples that share the same dialogue context share a `group_id` |
+
+Extra columns (for example an episode or scene id) are allowed. If a column name contains `episode` or `scene`, the notebook uses it to pick harder shuffled-context negatives during training.
+
+## 3. How the Notebook Uses the Data
+
+- **Context window:** The last 3 context turns are used, joined with `|`, each prefixed by its speaker. The target utterance is encoded as the second segment of an XLM-R sentence pair. Maximum length is 256 tokens.
+- **Splits are grouped:** The notebook asserts that no `group_id` appears in more than one split, so no dialogue leaks between train, validation and test.
+- **MUStARD validation split:** The shipped validation split is too small for threshold tuning, so whole groups are moved from train to validation until it has about 100 items, keeping the class balance close to 50%. The test split is never changed.
+- **Shuffled context (evaluation):** Each example's context is replaced by the context of an example from a *different* `group_id` in the same split. Five shuffle seeds (42 to 46) are used.
+- **Shuffled context (training):** CCG models are also trained with shuffled-context negatives, with shuffles re-drawn every epoch.
+- **Thresholds:** The decision threshold is tuned on the validation split for macro-F1 and then applied unchanged to the test split.
+
+## 4. Automatic Checks
+
+When the notebook loads each file, it stops with an error if any of these fail:
+
+- Required columns are missing.
+- Labels are not in `{0, 1}`.
+- `split` has values other than `train`, `val`, `test`.
+- There are duplicate IDs.
+- A `group_id` appears in more than one split.
+- `context` is not a list in every row.
+
+It also prints a warning if a test utterance occurs verbatim in train (under a different group), or if `context` and `context_speakers` differ in length.
+
+
+## 5. Dataset Statistics
+
+The following statistics are generated by the notebook's data-check cell (`F1b`). They report dataset sizes, class balance, context availability, and average context length.
+
+| Dataset | Train | Val | Test | Sarcastic Rate (Test) | Examples with Context (Test) |
+|:---|---:|---:|---:|---:|---:|
+| MaSaC | 12,592 | 1,163 | 1,072 | 0.187 (18.7%) | 86.1% |
+| MUStARD | 561 | 28 | 101 | 0.485 (48.5%) | 100% |
+| SARC 2.0 | 18,002 | 1,994 | 7,993 | 0.500 (50.0%) | 100% |
+
+### Additional Dataset Statistics
+
+| Statistic | MaSaC | MUStARD | SARC 2.0 |
+|:---|---:|---:|---:|
+| Total Rows | 14,827 | 690 | 27,989 |
+| Total Groups | 1,183 | 583 | 13,986 |
+| Average Context Turns | 3.80 | 3.28 | 1.20 |
+| Average Utterance Words | 21.8 | 12.4 | 10.1 |
+
+> **Note:** MUStARD's counts represent the original split reported by F1b. Its validation set is enlarged during F2 using the v2 rule by moving complete groups from training to validation. The test set remains unchanged.
